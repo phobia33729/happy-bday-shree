@@ -1,0 +1,371 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Shree! 🎉</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap');
+        
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        
+        body {
+            font-family: 'Poppins', sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            min-height: 100vh;
+            padding: 20px;
+        }
+        
+        .scrapbook {
+            max-width: 900px;
+            margin: 0 auto;
+            background: #fff;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.3);
+            overflow: hidden;
+            position: relative;
+        }
+        
+        .cover {
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d, #6bcf7f, #4ecdc4, #45b7d1);
+            background-size: 300% 300%;
+            animation: gradientShift 3s ease infinite;
+            padding: 60px 40px;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+        
+        .cover::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            bottom: 0;
+            background: url('data:image/svg+xml,<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 100 100"><circle cx="20" cy="20" r="2" fill="white" opacity="0.3"/><circle cx="80" cy="30" r="1.5" fill="white" opacity="0.4"/><circle cx="40" cy="70" r="1" fill="white" opacity="0.5"/><circle cx="90" cy="80" r="2.5" fill="white" opacity="0.2"/><circle cx="10" cy="90" r="1.8" fill="white" opacity="0.3"/><circle cx="60" cy="10" r="1.2" fill="white" opacity="0.4"/></svg>');
+        }
+        
+        .cover h1 {
+            font-size: 3.5rem;
+            font-weight: 700;
+            color: white;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.3);
+            margin-bottom: 20px;
+            position: relative;
+            z-index: 2;
+        }
+        
+        .cover .subtitle {
+            font-size: 1.8rem;
+            color: white;
+            font-weight: 300;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.3);
+            position: relative;
+            z-index: 2;
+        }
+        
+        .balloons {
+            position: absolute;
+            top: 20px;
+            right: 30px;
+            font-size: 3rem;
+            animation: float 3s ease-in-out infinite;
+        }
+        
+        @keyframes float {
+            0%, 100% { transform: translateY(0px); }
+            50% { transform: translateY(-20px); }
+        }
+        
+        .page {
+            padding: 40px;
+            min-height: 600px;
+            background: #fafafa;
+            border-bottom: 3px dashed #ddd;
+            position: relative;
+        }
+        
+        .page:last-child {
+            border-bottom: none;
+        }
+        
+        .page-title {
+            font-size: 2.2rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 30px;
+            text-align: center;
+            position: relative;
+        }
+        
+        .page-title::after {
+            content: '';
+            display: block;
+            width: 100px;
+            height: 3px;
+            background: linear-gradient(45deg, #ff6b6b, #4ecdc4);
+            margin: 10px auto;
+            border-radius: 2px;
+        }
+        
+        .photo-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 30px;
+            margin: 30px 0;
+        }
+        
+        .photo-placeholder {
+            aspect-ratio: 1/1;
+            border: 3px dashed #ccc;
+            border-radius: 15px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            background: white;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            transition: all 0.3s ease;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .photo-placeholder:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(0,0,0,0.15);
+        }
+        
+        .photo-placeholder::before {
+            content: '';
+            position: absolute;
+            top: 10px;
+            right: 10px;
+            width: 20px;
+            height: 20px;
+            background: linear-gradient(45deg, #ff6b6b, #ffd93d);
+            border-radius: 50%;
+            opacity: 0.3;
+        }
+        
+        .photo-text {
+            color: #999;
+            font-size: 0.9rem;
+            text-align: center;
+            padding: 20px;
+        }
+        
+        .memory-box {
+            background: white;
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            border-left: 5px solid #4ecdc4;
+        }
+        
+        .memory-title {
+            font-size: 1.4rem;
+            font-weight: 600;
+            color: #333;
+            margin-bottom: 15px;
+        }
+        
+        .memory-content {
+            color: #666;
+            line-height: 1.6;
+            font-size: 1rem;
+        }
+        
+        .decorative-elements {
+            position: absolute;
+            top: 20px;
+            right: 20px;
+            font-size: 2rem;
+            opacity: 0.3;
+            animation: sparkle 2s ease-in-out infinite;
+        }
+        
+        @keyframes sparkle {
+            0%, 100% { opacity: 0.3; transform: scale(1); }
+            50% { opacity: 0.7; transform: scale(1.1); }
+        }
+        
+        .wish-section {
+            background: linear-gradient(135deg, #ff9a9e 0%, #fecfef 100%);
+            border-radius: 15px;
+            padding: 30px;
+            margin: 30px 0;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        
+        .wish-section::before {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: repeating-linear-gradient(
+                45deg,
+                transparent,
+                transparent 10px,
+                rgba(255,255,255,0.1) 10px,
+                rgba(255,255,255,0.1) 20px
+            );
+            animation: move 3s linear infinite;
+        }
+        
+        @keyframes move {
+            0% { transform: translate(-50%, -50%) rotate(0deg); }
+            100% { transform: translate(-50%, -50%) rotate(360deg); }
+        }
+        
+        .wish-text {
+            font-size: 1.3rem;
+            color: white;
+            font-weight: 400;
+            position: relative;
+            z-index: 2;
+            text-shadow: 1px 1px 2px rgba(0,0,0,0.2);
+        }
+        
+        .signature-area {
+            margin-top: 40px;
+            text-align: right;
+            font-style: italic;
+            color: #666;
+        }
+        
+        .sticker {
+            display: inline-block;
+            font-size: 1.5rem;
+            margin: 0 5px;
+            animation: bounce 2s infinite;
+        }
+        
+        @keyframes bounce {
+            0%, 20%, 50%, 80%, 100% { transform: translateY(0); }
+            40% { transform: translateY(-10px); }
+            60% { transform: translateY(-5px); }
+        }
+        
+        .sticker:nth-child(2) { animation-delay: 0.2s; }
+        .sticker:nth-child(3) { animation-delay: 0.4s; }
+        .sticker:nth-child(4) { animation-delay: 0.6s; }
+        .sticker:nth-child(5) { animation-delay: 0.8s; }
+    </style>
+</head>
+<body>
+    <div class="scrapbook">
+        <!-- Cover Page -->
+        <div class="cover">
+            <div class="balloons">🎈🎈🎈</div>
+            <h1>Happy Birthday</h1>
+            <div class="subtitle">SHREE</div>
+        </div>
+        
+        <!-- Page 1: Photo Memories -->
+        <div class="page">
+            <div class="decorative-elements">✨🌟⭐</div>
+            <h2 class="page-title">Gojo for youh</h2>
+            <div class="photo-grid">
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="Gojo Satoru～♡ _ @y2ySrJIU8CaTA3a Twitter ☆.jpg"></div>
+                </div>
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="Gojo Satoru 🍓.jpg"></div>
+                </div>
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="Meowjo.jpg"></div>
+                </div>
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="gojo.png"></div>
+                </div>
+            </div>
+            
+            <div class="memory-box">
+                <div class="memory-title">message from gojo</div>
+                <div class="memory-content">
+                  
+Let me make this clear out of everyone I’ve met (and trust me, I’ve met plenty), you are the best. No contest, no Infinity tricks needed.
+So today’s all about celebrating the one and only Shree the strongest in awesomeness! 💙
+-Gojo Satoru 😎
+                </div>
+            </div>
+        </div>
+        
+        <!-- Page 2: More Photos & Memories -->
+        <div class="page">
+            <div class="decorative-elements">🎂🍰🧁</div>
+            <h2 class="page-title">More Gojo Magic</h2>
+            <div class="photo-grid">
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="Untitled design.png"></div>
+                </div>
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="★.jpg"></div>
+                </div>
+                <div class="photo-placeholder">
+                    <div class="photo-text"><img src="catgirl-bocchi-got-cake-v0-ubblxzmb388c1.png"></div>
+                </div>
+            </div>
+            
+            <div class="memory-box">
+                <div class="memory-title">happy bday from gojo🌚</div>
+                <div class="memory-content">
+                    🎉 Yo, Shree! Happy Birthday! 🎂
+You know, being the strongest, I’ve seen a lot of things… but your smile? That’s gotta be Infinity-level amazing.
+May your day be as bright as my Limitless and as sweet as cake (and trust me, I’ve eaten a lot of cake).
+Stay awesome, stay unstoppable—just like me. ✨
+- Gojo Satoru 😎
+                </div>
+            </div>
+        </div>
+        
+        <!-- Page 3: Birthday Wishes -->
+        <div class="page">
+            <div class="decorative-elements">🎁🎀🌟</div>
+            <h2 class="page-title">Birthday Wishes</h2>
+            
+            <div class="wish-section">
+                <div class="wish-text">
+                    <span class="sticker">🌟</span>
+                    <span class="sticker">🎉</span>
+                    <span class="sticker">💙</span>
+                    <span class="sticker">✨</span>
+                    <span class="sticker">🎈</span>
+                    <br><br>
+                    May your special day be as incredible as Gojo's Limitless technique!
+                    <br><br>
+                    Hope your birthday is filled with as much joy and power as the strongest sorcerer himself!
+                </div>
+            </div>
+            
+            <div class="memory-box">
+                <div class="memory-title">Personal Birthday Message 💌</div>
+                <div class="memory-content">
+                  U-um… H-happy Birthday, Shree…!
+I-I don’t really know what to say… but you’re really amazing, and I-I’m glad you exist…!
+Ahhh, this is embarrassing…! B-but I really hope your day is full of happiness and music… 🎶
+                </div>
+            </div>
+            
+            <div class="signature-area">
+                With love and birthday magic! 🎂✨
+            </div>
+        </div>
+    </div>
+</body>
+</html>
